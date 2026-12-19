@@ -95,3 +95,18 @@ test('com o armazenamento bloqueado, o tema ainda troca na página', async ({ pa
   await toggle(page).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
+
+for (const scheme of ['light', 'dark'] as const) {
+  test(`os botões já abrem com a cor final, sem transição presa ao estilo nativo (${scheme})`, async ({ browser }) => {
+    const context = await browser.newContext({ colorScheme: scheme });
+    const page = await context.newPage();
+    await page.goto('/');
+    const colors = await page.evaluate(() => ({
+      submit: getComputedStyle(document.querySelector('form[data-form="cep"] [data-submit]')!).backgroundColor,
+      example: getComputedStyle(document.querySelector('[data-example="cep"]')!).backgroundColor,
+    }));
+    expect(colors.submit).toBe(rgb(themes[scheme].primary));
+    expect(colors.example).toBe('rgba(0, 0, 0, 0)');
+    await context.close();
+  });
+}

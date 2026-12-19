@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { getDictionary } from '../../src/i18n/utils';
+import { format, getDictionary } from '../../src/i18n/utils';
 import { byUrl, copied, fixture, fulfill, json, mockClipboard, mockViaCep } from './viacep';
 
 const t = getDictionary('pt-br').search;
@@ -396,14 +396,24 @@ test.describe('privacidade', () => {
   });
 });
 
-test('em inglês, a busca usa os textos traduzidos', async ({ page }) => {
-  const en = getDictionary('en').search;
-  await mockViaCep(page, () => json({ erro: 'true' }));
-  await page.goto('/en/');
-  await expect(page.locator('[data-result]')).toContainText(en.initial);
-  await page.getByLabel(en.labelCep).fill('99999999');
-  await expect(page.locator('[data-result]')).toContainText(en.cepNotFound);
-});
+for (const locale of ['en', 'es'] as const) {
+  test(`em ${locale}, a busca por CEP e por endereço usa os textos traduzidos`, async ({ page }) => {
+    const strings = getDictionary(locale).search;
+    await mockViaCep(page, byUrl({ '01001000': json(se), 'Afonso%20Pena': json(afonsoPena) }));
+    await page.goto(`/${locale}/`);
+    await expect(page.locator('[data-result]')).toContainText(strings.initial);
+    await page.getByLabel(strings.labelCep).fill('01001000');
+    await expect(page.locator('[data-card]').getByRole('heading', { name: strings.addressFound })).toBeVisible();
+    await page.getByRole('tab', { name: strings.tabAddress }).click();
+    await page.getByLabel(strings.hintUf).press('Enter');
+    await expect(page.locator('#uf-error')).toHaveText(strings.validationUf);
+    await page.getByLabel(strings.hintUf).fill('MG');
+    await page.getByLabel(strings.hintCity).fill('Belo Horizonte');
+    await page.getByLabel(strings.hintStreet).fill('Avenida Afonso Pena');
+    await page.getByLabel(strings.hintStreet).press('Enter');
+    await expect(page.locator('[data-list] h2')).toHaveText(format(strings.addressesFound, { n: 32 }));
+  });
+}
 
 test.describe('sem JavaScript', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
