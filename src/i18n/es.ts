@@ -45,9 +45,9 @@ const es: Dictionary = {
     byDeveloper: 'Una app de Leankar.dev',
   },
   meta: {
-    homeTitle: 'Consultar CEP (código postal de Brasil) por código o dirección | BuscaCep_Las',
+    homeTitle: 'Buscar CEP de Brasil por código o dirección | BuscaCep_Las',
     homeDescription:
-      'Busca CEP (códigos postales de Brasil) por código o por dirección, directo en tu navegador, con los datos de la API pública ViaCEP. Y conoce BuscaCep_Las, app gratuita para Android.',
+      'Consulta el CEP (código postal de Brasil) por número o búscalo por dirección, en tu navegador, con datos de la API pública ViaCEP. Conoce la app BuscaCep_Las.',
     faqTitle: 'Preguntas frecuentes | BuscaCep_Las',
     faqDescription:
       'Respuestas sobre BuscaCep: instalación, búsqueda por CEP y por dirección, copia, errores, privacidad y soporte.',

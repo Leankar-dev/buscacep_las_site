@@ -45,9 +45,9 @@ const en: Dictionary = {
     byDeveloper: 'An app by Leankar.dev',
   },
   meta: {
-    homeTitle: 'Look up a Brazilian CEP (postal code) by code or address | BuscaCep_Las',
+    homeTitle: 'Brazilian CEP lookup by code or address | BuscaCep_Las',
     homeDescription:
-      "Look up CEPs (Brazil's postal codes) by code or by address, right in your browser, with data from the public ViaCEP API. And meet BuscaCep_Las, a free Android app.",
+      "Look up a CEP (Brazil's postal code) by number or find it by address in your browser, with data from the public ViaCEP API. Also meet the BuscaCep_Las app.",
     faqTitle: 'Frequently asked questions | BuscaCep_Las',
     faqDescription:
       'Answers about BuscaCep: installing, searching by CEP and by address, copying, errors, privacy and support.',

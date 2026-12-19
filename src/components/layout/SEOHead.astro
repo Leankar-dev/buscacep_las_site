@@ -1,0 +1,40 @@
+---
+import { site } from '@/config/site';
+import { defaultLocale, localeMeta, locales, type Locale } from '@/i18n/config';
+import { getDictionary, localizedPath, type Page } from '@/i18n/utils';
+import { ogImagePath, ogImageSize } from '@/lib/seo';
+
+interface Props {
+  locale: Locale;
+  page: Page;
+  title: string;
+  description: string;
+}
+
+const { locale, page, title, description } = Astro.props;
+const absolute = (target: Locale) => new URL(localizedPath(target, page), Astro.site).href;
+const others = locales.filter((option) => option !== locale);
+const image = new URL(ogImagePath(locale), Astro.site).href;
+const imageAlt = `${site.name}: ${getDictionary(locale).hero.title}`;
+---
+
+<link rel="canonical" href={absolute(locale)} />
+{locales.map((option) => <link rel="alternate" hreflang={localeMeta[option].lang} href={absolute(option)} />)}
+<link rel="alternate" hreflang="x-default" href={absolute(defaultLocale)} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={absolute(locale)} />
+<meta property="og:locale" content={localeMeta[locale].ogLocale} />
+{others.map((option) => <meta property="og:locale:alternate" content={localeMeta[option].ogLocale} />)}
+<meta property="og:image" content={image} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content={String(ogImageSize.width)} />
+<meta property="og:image:height" content={String(ogImageSize.height)} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={imageAlt} />

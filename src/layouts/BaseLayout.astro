@@ -2,9 +2,13 @@
 import '@/styles/global.css';
 import Footer from '@/components/layout/Footer.astro';
 import Header from '@/components/layout/Header.astro';
+import JsonLd from '@/components/layout/JsonLd.astro';
+import SEOHead from '@/components/layout/SEOHead.astro';
 import ThemeStyles from '@/components/layout/ThemeStyles.astro';
+import { site } from '@/config/site';
 import { localeMeta, type Locale } from '@/i18n/config';
 import { getDictionary, type Page } from '@/i18n/utils';
+import { analyticsScript } from '@/lib/analytics';
 import { themeInitScript } from '@/lib/theme';
 import { themes } from '@/styles/tokens';
 
@@ -30,6 +34,8 @@ const t = getDictionary(locale);
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex" />}
+    {description && !noindex && <SEOHead locale={locale} page={page} title={title} description={description} />}
+    {description && !noindex && <JsonLd locale={locale} page={page} />}
     <meta
       name="theme-color"
       content={themes.light.bg}
@@ -48,6 +54,7 @@ const t = getDictionary(locale);
     <link rel="manifest" href="/site.webmanifest" />
     <ThemeStyles />
     <script is:inline set:html={themeInitScript}></script>
+    <script is:inline set:html={analyticsScript(site.analytics)}></script>
   </head>
   <body class="flex min-h-dvh flex-col">
     {

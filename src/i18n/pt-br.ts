@@ -43,9 +43,9 @@ const ptBr = {
     byDeveloper: 'Um app da Leankar.dev',
   },
   meta: {
-    homeTitle: 'Consultar CEP por código ou endereço | BuscaCep_Las',
+    homeTitle: 'Consultar CEP e buscar CEP por endereço | BuscaCep_Las',
     homeDescription:
-      'Busque CEPs do Brasil pelo código ou pelo endereço, direto no navegador, com os dados da API pública ViaCEP. E conheça o BuscaCep_Las, app gratuito para Android.',
+      'Consulte o CEP pelo número ou busque o CEP pelo endereço, direto no navegador, com dados da API pública ViaCEP. Conheça também o app BuscaCep_Las para Android.',
     faqTitle: 'Perguntas frequentes | BuscaCep_Las',
     faqDescription:
       'Respostas sobre o BuscaCep: instalação, busca por CEP e por endereço, cópia, erros, privacidade e suporte.',
