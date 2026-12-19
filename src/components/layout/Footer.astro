@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import appIcon from '@/assets/brand/app-icon.png';
+import PlayStoreBadge from '@/components/ui/PlayStoreBadge.astro';
+import { site } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import {
+  appPrivacyUrl,
+  getDictionary,
+  localizedPath,
+  mainSiteUrl,
+  playStoreUrl,
+  sitePrivacyUrl,
+  type Page,
+} from '@/i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+  page: Page;
+}
+
+const { locale, page } = Astro.props;
+const t = getDictionary(locale);
+
+const links = [
+  { label: t.nav.faq, href: localizedPath(locale, 'faq') },
+  { label: t.nav.support, href: localizedPath(locale, 'support') },
+  { label: t.footer.appPrivacy, href: appPrivacyUrl(locale), data: 'app-privacy' },
+  { label: t.footer.sitePrivacy, href: sitePrivacyUrl(locale), data: 'site-privacy' },
+  { label: t.footer.googlePlay, href: playStoreUrl(locale) },
+];
+---
+
+<footer class="border-t border-border-decor bg-sunken">
+  <div class="container-page grid grid-cols-1 gap-10 py-12 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.4fr]">
+    <div class="flex flex-col items-start gap-3">
+      <a
+        href={localizedPath(locale, 'home')}
+        class="flex min-h-11 items-center gap-2 rounded-md"
+        aria-label={t.a11y.appHome}
+      >
+        <Image src={appIcon} alt="" width={80} height={80} format="webp" class="size-[36px] rounded-[8px]" />
+        <span class="text-lg font-bold">{site.name}</span>
+      </a>
+      <p class="max-w-prose text-text-soft" data-independence>{t.footer.independence}</p>
+      <a href={mainSiteUrl(locale)} class="link inline-flex min-h-11 items-center">{t.footer.byDeveloper}</a>
+    </div>
+
+    <nav aria-label={t.a11y.footerNav}>
+      <ul class="flex flex-col">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                data-footer-link={link.data}
+                class="inline-flex min-h-11 items-center py-1 leading-snug underline-offset-4 hover:underline"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <p class="text-label">{t.language.label}</p>
+      <LanguageSwitcher locale={locale} page={page} variant="list" />
+    </div>
+
+    <div class="flex flex-col items-start gap-3">
+      <PlayStoreBadge locale={locale} size="md" />
+      <p class="text-sm text-text-soft">
+        {t.store.storeLine}
+        {locale !== 'pt-br' && <span class="block">{t.store.appLanguage}</span>}
+      </p>
+      <p>
+        <span class="text-text-soft">{t.footer.contact}: </span>
+        <a href={`mailto:${site.supportEmail}`} class="link inline-flex min-h-11 items-center [overflow-wrap:anywhere]">
+          {site.supportEmail}
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <div class="border-t border-border-decor">
+    <div class="container-page flex flex-col gap-1 py-6 text-sm text-text-soft md:flex-row md:flex-wrap md:justify-between md:gap-x-8">
+      <p data-trademark>{t.footer.trademark}</p>
+      <p>{t.footer.rights}</p>
+    </div>
+  </div>
+</footer>

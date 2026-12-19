@@ -1,0 +1,393 @@
+import type { Dictionary } from './pt-br';
+
+const en: Dictionary = {
+  a11y: {
+    skipToContent: 'Skip to content',
+    leankarHome: 'Leankar.dev',
+    appHome: 'BuscaCep, home page',
+    mainNav: 'Main navigation',
+    footerNav: 'Footer links',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+  },
+  nav: {
+    home: 'Home',
+    search: 'Search',
+    features: 'Features',
+    video: 'Video',
+    faq: 'FAQ',
+    support: 'Support',
+  },
+  theme: {
+    label: 'Theme',
+    auto: 'Automatic',
+    light: 'Light',
+    dark: 'Dark',
+  },
+  language: {
+    label: 'Language',
+  },
+  store: {
+    badgeAlt: 'Get it on Google Play',
+    storeLine: 'BuscaCep_Las on Google Play',
+    requirement: 'Android 7.0 or later',
+    appLanguage: 'The app is available in Portuguese only.',
+  },
+  footer: {
+    independence:
+      'BuscaCep is an independent app, with no ties to Correios (the Brazilian postal service), IBGE or the government. Data from the public ViaCEP API.',
+    appPrivacy: 'App privacy',
+    sitePrivacy: 'Privacy of this site',
+    googlePlay: 'Google Play',
+    contact: 'Contact',
+    trademark: 'Google Play and the Google Play logo are trademarks of Google LLC.',
+    rights: '© 2026 Leankar.dev',
+    byDeveloper: 'An app by Leankar.dev',
+  },
+  meta: {
+    homeTitle: 'Look up a Brazilian CEP (postal code) by code or address | BuscaCep_Las',
+    homeDescription:
+      "Look up CEPs (Brazil's postal codes) by code or by address, right in your browser, with data from the public ViaCEP API. And meet BuscaCep_Las, a free Android app.",
+    faqTitle: 'Frequently asked questions | BuscaCep_Las',
+    faqDescription:
+      'Answers about BuscaCep: installing, searching by CEP and by address, copying, errors, privacy and support.',
+    supportTitle: 'Support | BuscaCep_Las',
+    supportDescription: 'How to get help with BuscaCep and what to include for a faster answer.',
+  },
+  hero: {
+    title: 'Look up Brazilian CEPs (postal codes) by code or by address.',
+    subtitle: 'BuscaCep in your browser, working just like the app.',
+    independence: 'Independent app, with no ties to Correios. Data from the public ViaCEP API.',
+    noScript: 'Searching on this site needs JavaScript. See how it works in the app:',
+  },
+  search: {
+    tabsLabel: 'Search type',
+    tabCep: 'Search by CEP',
+    tabAddress: 'Search by address',
+    labelCep: 'Enter the CEP',
+    hintCep: '00000-000',
+    labelAddress: 'Enter the address',
+    hintUf: 'State (UF, e.g. SP)',
+    hintCity: 'City (min. 3 characters)',
+    hintStreet: 'Street (min. 3 characters)',
+    buttonSearch: 'Search',
+    buttonClear: 'Clear',
+    loading: 'Looking up the address',
+    validationCep: 'The CEP must have 8 digits',
+    validationUf: 'The state (UF) must have 2 letters',
+    validationCity: 'The city must have at least 3 characters',
+    validationStreet: 'The street must have at least 3 characters',
+    initial: 'Enter a CEP or an address to look it up.',
+    cepNotFound: 'CEP not found',
+    addressNotFound: 'No address found',
+    addressFound: 'Address found',
+    labelCepValue: 'CEP',
+    labelStreet: 'Street',
+    labelNeighborhood: 'Neighborhood',
+    labelCity: 'City',
+    labelState: 'State',
+    labelComplement: 'Details',
+    labelDdd: 'Area code (DDD)',
+    labelIbge: 'IBGE city code',
+    moreDetails: 'More details',
+    lessDetails: 'Fewer details',
+    copyCep: 'Copy CEP',
+    copyAddress: 'Copy address',
+    cepCopied: 'CEP copied',
+    addressCopied: 'Address copied',
+    tapToCopyCep: 'Tap to copy the CEP',
+    addressesFound: '{n} addresses found',
+    streetNotInformed: 'Street not provided',
+    errorNoConnection: 'No internet connection. Check your network and try again.',
+    errorTimeout: 'The request took too long. Check your connection and try again.',
+    errorServerUnavailable: 'Service temporarily unavailable. Try again in a moment.',
+    errorUnexpected: 'Something went wrong. Please try again.',
+    limitReached: 'ViaCEP returns at most 50 CEPs. To find yours, be more specific about the street or city.',
+    privacyNote: 'Your search goes straight from your browser to ViaCEP. This site does not store what you search for.',
+    clipboardDenied: 'Couldn\'t copy. The text is selected: use Ctrl+C or "Copy".',
+    manualCopyLabel: 'Text to copy',
+    tryLabel: 'Examples',
+    tryCep: 'Try 01001-000',
+    tryAddress: 'Try Av. Afonso Pena, BH',
+  },
+  features: {
+    title: 'Two ways to search',
+    intro: 'In the app, just like on this site: by CEP, when you have the number, or by address, when you only know the street.',
+    byCep: {
+      title: 'By CEP',
+      text: 'Type the 8 digits and the search starts on its own. The app formats the CEP as you type (00000-000) and shows the street, neighborhood, city and state.',
+    },
+    byAddress: {
+      title: 'By address',
+      text: "Don't know the CEP? Enter the state (UF), the city and the street, with at least 3 characters each. The app lists the CEPs found, up to 50 per search, which is ViaCEP's limit.",
+    },
+    result: {
+      title: 'Result and copying',
+      text: 'Copy the CEP or the full address with one tap. Under "More details", see the state, the details of the stretch, the area code (DDD) and the IBGE city code. In the list, tap an address to copy its CEP.',
+    },
+  },
+  gallery: {
+    title: 'App screens',
+    intro: 'Screenshots of version 0.6.0, with real data from ViaCEP.',
+    regionLabel: 'Gallery of app screens',
+    languageNote: 'The app, the screens and the video are in Portuguese.',
+    items: [
+      {
+        title: 'Opening screen',
+        alt: 'Opening screen with the BuscaCep icon, a magnifying glass with a location pin, and the tagline "seu CEP, sem complicação" (your CEP, hassle-free).',
+      },
+      {
+        title: 'Home screen',
+        alt: 'Home screen with the tabs Search by CEP and Search by address, the field to type the CEP and the Search and Clear buttons.',
+      },
+      {
+        title: 'Search result',
+        alt: 'Search for CEP 01310-100 with the Address found card: Avenida Paulista, Bela Vista neighborhood, São Paulo/SP.',
+      },
+      {
+        title: 'More details',
+        alt: 'Address card with the Copy CEP and Copy address buttons and the details open: state São Paulo (SP), details "de 612 a 1510 - lado par" (612 to 1510, even side), area code 11 and IBGE code 3550308.',
+      },
+      {
+        title: 'Search by address',
+        alt: 'Search by address tab filled in with the state RJ, the city Rio de Janeiro and the street Atlantica.',
+      },
+      {
+        title: 'List of CEPs',
+        alt: 'List of 10 addresses found on Avenida Atlântica, in Copacabana, Rio de Janeiro/RJ, each with its CEP and a copy icon.',
+      },
+      {
+        title: 'Data source',
+        alt: 'Settings screen with the About BuscaCep box, the Data source box with a link to viacep.com.br, and the Important notice box, which explains that the app is independent and has no ties to Correios, IBGE or the government.',
+      },
+      {
+        title: 'Version and developer',
+        alt: 'End of the Settings screen with the Developer box, the leankar.dev link and version 0.6.0 (4).',
+      },
+    ],
+  },
+  video: {
+    title: 'See BuscaCep in action',
+    intro: 'A short video recorded in the app, showing the search by CEP, the search by address and copying the result.',
+    caption: 'A 56-second video with no narration: just music and sound effects.',
+    unsupported: "Your browser can't play this video. The transcript describes each scene.",
+    transcriptTitle: 'Video transcript',
+    transcriptIntro: 'The video has no speech. Below is what appears in each scene and the text shown on screen, in Portuguese.',
+    onScreen: 'On-screen text',
+    scenes: [
+      'Dark background with street names and CEPs floating by.',
+      'The app icon appears with its name and tagline, followed by three badges: free, fast and no ads.',
+      'On a phone, someone types 01001000. The app formats the number and shows the result on its own: Praça da Sé, Sé neighborhood, São Paulo/SP.',
+      'A tap on "Copiar CEP" (Copy CEP) shows the system notice and the confirmation "CEP copiado" (CEP copied).',
+      '"Mais detalhes" (More details) opens with the state, the details of the stretch (odd side), area code 11 and IBGE code 3550308.',
+      'Text only, on a dark background: "Don\'t know the CEP? Search by address."',
+      'On the "Buscar por Endereço" (Search by address) tab, someone fills in MG, Belo Horizonte and Avenida Afonso Pena.',
+      'The list of results scrolls. At the time of recording, there were 32 addresses.',
+      'A tap on a list item copies the CEP.',
+      'The real Settings screen appears with badges about the app: free, no ads, no sign-up or login, CEPs from all over Brazil through the ViaCEP API, larger text, tablets and landscape.',
+      'Closing scene with the icon, a QR code and the app address on Google Play. The "Instalar agora" (Install now) button is a drawing, not a link.',
+    ],
+  },
+  privacy: {
+    title: 'Privacy and data source',
+    intro: 'What happens to the CEP or address you type, in the app and on this site.',
+    app: {
+      title: 'In the app',
+      items: [
+        'It sends only the CEP or address you type, straight from your device to ViaCEP.',
+        "It doesn't save searches on the device: they stay in memory until you clear them or close the app.",
+        'There is no sign-up or login.',
+        'It only asks for internet access.',
+      ],
+      link: 'App privacy policy',
+    },
+    site: {
+      title: 'On this site',
+      items: [
+        "Your search goes from your browser straight to ViaCEP. The site doesn't store what you search for.",
+        'The theme you choose is saved in your browser.',
+        'The site uses Google Analytics, with cookies, to count visits. No CEP or address is sent to it.',
+      ],
+      link: 'Privacy of this site',
+    },
+    source: {
+      title: 'Data source',
+      items: [
+        'Addresses come from the public ViaCEP API. Their accuracy and availability depend on that service.',
+        'BuscaCep is independent: it has no ties to Correios, IBGE or the government.',
+      ],
+      link: 'About ViaCEP',
+    },
+  },
+  requirements: {
+    title: 'Requirements',
+    rows: [
+      { label: 'System', value: 'Android 7.0 or later' },
+      { label: 'Devices', value: 'Phones and tablets, in portrait or landscape' },
+      { label: 'Connection', value: 'Internet, for each search' },
+      { label: 'Price', value: 'Free, no ads and no in-app purchases' },
+      { label: 'Account', value: 'No sign-up or login needed' },
+      { label: 'App language', value: 'Brazilian Portuguese' },
+      { label: 'Current version', value: '0.6.0' },
+    ],
+  },
+  about: {
+    title: 'About BuscaCep',
+    paragraphs: [
+      "BuscaCep was born from a small annoyance: filling in an address in an online store without knowing the CEP by heart. That's why the screen is simple: type, see the result and copy.",
+      "The search by address helps when you know the street but not the CEP: just enter the state (UF), the city and the street.",
+      'The app is built with Flutter and queries the ViaCEP API straight from the device, with no server in between.',
+    ],
+    developer: 'Developed by Leankar.dev',
+  },
+  faqPreview: {
+    title: 'Frequently asked questions',
+    all: 'See all questions',
+  },
+  download: {
+    title: 'Get BuscaCep on your phone',
+    text: 'Install it for free and look up CEPs in the app, with one-tap copying.',
+  },
+  faq: {
+    title: 'Frequently asked questions',
+    intro: "Answers about the BuscaCep app and about looking up a CEP (Brazil's postal code) on this site.",
+    indexLabel: 'Categories',
+    notFoundTitle: "Didn't find the answer?",
+    notFoundText: 'Write to support. The support page lists what to include.',
+    categories: {
+      install: 'Installing',
+      cep: 'Search by CEP',
+      address: 'Search by address',
+      result: 'Result and copying',
+      errors: 'Common errors',
+      privacy: 'Privacy',
+      independence: 'Independence and data',
+      support: 'Support',
+    },
+    questions: {
+      where: {
+        q: 'Where do I download BuscaCep?',
+        a: 'On Google Play, where it is listed as BuscaCep_Las. Use the "Get it on Google Play" button on this page.',
+      },
+      devices: {
+        q: 'Which devices does it work on?',
+        a: 'Phones and tablets with Android 7.0 or later. There is no iPhone version.',
+      },
+      free: {
+        q: 'Is the app free?',
+        a: 'Yes. It is free, with no ads and no in-app purchases.',
+      },
+      account: {
+        q: 'Do I need an account?',
+        a: 'No. The app has no sign-up or login.',
+      },
+      language: {
+        q: 'What language is the app in?',
+        a: 'Brazilian Portuguese only. This site has English and Spanish versions, but the app does not.',
+      },
+      cepHow: {
+        q: 'How do I search by CEP?',
+        a: 'On the "Buscar por CEP" (Search by CEP) tab, type the 8 digits. The app formats them as 00000-000 and searches on its own once all 8 digits are in. You can also tap "Buscar" (Search).',
+      },
+      cepNothing: {
+        q: 'I typed the CEP and nothing happened. Why?',
+        a: "The app only searches once all 8 digits are in. With fewer, it doesn't search. Check whether a digit is missing.",
+      },
+      addressHow: {
+        q: 'How does the search by address work?',
+        a: 'On the "Buscar por Endereço" (Search by address) tab, enter the state (UF, 2 letters, such as SP), the city and the street, both with at least 3 characters, and tap "Buscar" (Search). With one result, the address card appears; with more, a list.',
+      },
+      addressLimit: {
+        q: 'Why are there at most 50 results?',
+        a: "That is ViaCEP's limit for searches by address. If the CEP you are looking for doesn't show up, be more specific about the street or city name.",
+      },
+      addressMany: {
+        q: 'Why does the same street have several CEPs?',
+        a: 'Long streets often have one CEP per stretch or per side, with even and odd numbers. When you search one of those CEPs, the "Complemento" (details) field, under "More details", says which stretch it covers, such as "de 612 a 1510 - lado par" (612 to 1510, even side).',
+      },
+      resultWhat: {
+        q: 'What does the result show?',
+        a: "The CEP, highlighted, plus the street, the neighborhood and the city with the state. Under \"More details\": the state name, the details of the stretch, the area code (DDD) and the IBGE city code. Fields that ViaCEP doesn't provide are not shown.",
+      },
+      resultCopy: {
+        q: 'How do I copy the CEP or the address?',
+        a: 'On the result card, tap "Copiar CEP" (Copy CEP) or "Copiar endereço" (Copy address). The address comes in a single line: street, neighborhood, city - state and CEP. In the list, tap an address to copy its CEP.',
+      },
+      errorNotFound: {
+        q: 'What does "CEP não encontrado" (CEP not found) mean?',
+        a: 'ViaCEP doesn\'t have that CEP in its database. Check the digits. In the search by address, the message is "Nenhum endereço encontrado" (No address found): try another spelling of the street or city.',
+      },
+      errorConnection: {
+        q: 'I got "No connection" or "Service temporarily unavailable". What now?',
+        a: '"No connection" means the device has no internet access: check your Wi-Fi or mobile data. "Service temporarily unavailable" means a problem at ViaCEP: wait a little and try again.',
+      },
+      errorInternet: {
+        q: 'Do I need an internet connection to use the app?',
+        a: 'Yes. Every search queries ViaCEP over the internet.',
+      },
+      privacyStores: {
+        q: 'Does the app save my searches?',
+        a: 'No. What you type stays only in the app memory until you clear it or close the app. Nothing is saved on the device.',
+      },
+      privacyWhere: {
+        q: 'Where does the CEP I type go?',
+        a: 'Straight from your device to ViaCEP, which returns the address. The details are in the app privacy policy.',
+      },
+      privacySite: {
+        q: 'And this site, what does it do with my search?',
+        a: "Your search goes from your browser straight to ViaCEP, and the site doesn't store what you search for. The site uses Google Analytics to count visits, with no search data, and saves the theme you choose in your browser.",
+      },
+      independenceTies: {
+        q: 'Is BuscaCep tied to Correios or to the government?',
+        a: 'No. It is an independent app, with no ties to Correios (the Brazilian postal service), IBGE or any government body.',
+      },
+      independenceData: {
+        q: 'Where does the data come from?',
+        a: 'From the public ViaCEP API (viacep.com.br). The accuracy and freshness of the data depend on that service.',
+      },
+      supportReport: {
+        q: 'How do I report a problem?',
+        a: 'Send an email to support. The support page says what to include for a faster answer.',
+      },
+      supportVersion: {
+        q: 'Where can I see the app version?',
+        a: 'Tap the gear at the top of the home screen to open Configurações (Settings). The version is at the end of the screen, such as "Versão 0.6.0 (4)".',
+      },
+    },
+    links: {
+      policy: 'App privacy policy',
+      sitePrivacy: 'Privacy of this site',
+      support: 'Support page',
+    },
+  },
+  supportPage: {
+    title: 'Support',
+    intro: "Need help with BuscaCep, the app for looking up a CEP (Brazil's postal code)? Before writing, see whether one of these answers solves it.",
+    beforeTitle: 'Before writing',
+    infoTitle: 'What to include',
+    infoItems: [
+      'Your device model.',
+      'Your Android version.',
+      'The app version: open Configurações (Settings, the gear at the top of the home screen) and look at the end of the screen, such as "Versão 0.6.0 (4)".',
+      'The CEP or address you searched for, if you want to share it.',
+      'The message shown on the screen.',
+    ],
+    contactTitle: 'Get in touch',
+    contactText: 'Send an email with this information.',
+    sendEmail: 'Send email',
+    emailLabel: 'Support email',
+    mailSubject: 'BuscaCep - support',
+  },
+  notFound: {
+    title: 'Page not found',
+    text: "The address you opened doesn't exist on this site.",
+    home: 'Go to the home page',
+    faq: 'See the FAQ',
+    languages: 'Languages',
+  },
+  og: {
+    chips: ['Free', 'No ads', 'Data from ViaCEP'],
+  },
+};
+
+export default en;

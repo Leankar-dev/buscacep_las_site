@@ -1,0 +1,81 @@
+---
+import type { Dictionary } from '@/i18n/pt-br';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  strings: Dictionary['search'];
+}
+
+const { strings } = Astro.props;
+
+const mainRows: { field: string; label: string; icon: IconName; strong?: boolean }[] = [
+  { field: 'logradouro', label: strings.labelStreet, icon: 'sign', strong: true },
+  { field: 'bairro', label: strings.labelNeighborhood, icon: 'building' },
+  { field: 'cidade', label: strings.labelCity, icon: 'city' },
+];
+
+const detailRows: { field: string; label: string; icon: IconName }[] = [
+  { field: 'estado', label: strings.labelState, icon: 'flag' },
+  { field: 'complemento', label: strings.labelComplement, icon: 'info' },
+  { field: 'ddd', label: strings.labelDdd, icon: 'phone' },
+  { field: 'ibge', label: strings.labelIbge, icon: 'hash' },
+];
+---
+
+<template id="tpl-card">
+  <article class="card p-5 md:p-6" aria-labelledby="result-title" data-card>
+    <div class="flex items-center gap-3">
+      <span class="flex size-12 shrink-0 items-center justify-center rounded-md border border-primary-edge bg-primary text-on-primary">
+        <Icon name="pin" class="size-6" />
+      </span>
+      <h2 id="result-title" class="text-h3">{strings.addressFound}</h2>
+    </div>
+    <hr class="my-4 border-border-decor" />
+    <p class="text-caption text-text-soft" aria-hidden="true">{strings.labelCepValue}</p>
+    <p class="text-value text-accent">
+      <span class="sr-only">{strings.labelCepValue}: </span><span data-field="cep"></span>
+    </p>
+    <dl class="mt-4 grid gap-3">
+      {
+        mainRows.map((row) => (
+          <div data-row={row.field}>
+            <dt class="flex items-center gap-2 text-caption text-text-soft">
+              <Icon name={row.icon} class="size-5 shrink-0" />
+              {row.label}
+            </dt>
+            <dd class:list={['pl-7 [overflow-wrap:anywhere]', row.strong ? 'text-lg font-semibold' : 'font-medium']} data-field={row.field}></dd>
+          </div>
+        ))
+      }
+    </dl>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <button type="button" class="btn-secondary" data-copy="cep">
+        <Icon name="copy" class="size-5 shrink-0" />
+        {strings.copyCep}
+      </button>
+      <button type="button" class="btn-secondary" data-copy="address">
+        <Icon name="copy" class="size-5 shrink-0" />
+        {strings.copyAddress}
+      </button>
+    </div>
+    <details class="group mt-3" data-details>
+      <summary class="link inline-flex min-h-12 list-none items-center gap-1 rounded-md text-label [&::-webkit-details-marker]:hidden">
+        <span data-details-label>{strings.moreDetails}</span>
+        <Icon name="chevron" class="size-5 transition-transform group-open:rotate-180" />
+      </summary>
+      <dl class="mt-2 grid gap-3">
+        {
+          detailRows.map((row) => (
+            <div data-row={row.field}>
+              <dt class="flex items-center gap-2 text-caption text-text-soft">
+                <Icon name={row.icon} class="size-5 shrink-0" />
+                {row.label}
+              </dt>
+              <dd class="pl-7 font-medium [overflow-wrap:anywhere]" data-field={row.field}></dd>
+            </div>
+          ))
+        }
+      </dl>
+    </details>
+  </article>
+</template>

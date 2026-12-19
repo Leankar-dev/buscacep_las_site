@@ -1,0 +1,393 @@
+const ptBr = {
+  a11y: {
+    skipToContent: 'Pular para o conteúdo',
+    leankarHome: 'Leankar.dev',
+    appHome: 'BuscaCep, página inicial',
+    mainNav: 'Navegação principal',
+    footerNav: 'Links do rodapé',
+    openMenu: 'Abrir menu',
+    closeMenu: 'Fechar menu',
+  },
+  nav: {
+    home: 'Início',
+    search: 'Buscar',
+    features: 'Recursos',
+    video: 'Vídeo',
+    faq: 'Perguntas',
+    support: 'Suporte',
+  },
+  theme: {
+    label: 'Tema',
+    auto: 'Automático',
+    light: 'Claro',
+    dark: 'Escuro',
+  },
+  language: {
+    label: 'Idioma',
+  },
+  store: {
+    badgeAlt: 'Disponível no Google Play',
+    storeLine: 'BuscaCep_Las na Google Play',
+    requirement: 'Android 7.0 ou superior',
+    appLanguage: 'O app está disponível somente em português.',
+  },
+  footer: {
+    independence:
+      'O BuscaCep é um app independente, sem vínculo com os Correios, o IBGE ou o governo. Dados da API pública ViaCEP.',
+    appPrivacy: 'Privacidade do app',
+    sitePrivacy: 'Privacidade deste site',
+    googlePlay: 'Google Play',
+    contact: 'Contato',
+    trademark: 'Google Play e o logotipo do Google Play são marcas da Google LLC.',
+    rights: '© 2026 Leankar.dev',
+    byDeveloper: 'Um app da Leankar.dev',
+  },
+  meta: {
+    homeTitle: 'Consultar CEP por código ou endereço | BuscaCep_Las',
+    homeDescription:
+      'Busque CEPs do Brasil pelo código ou pelo endereço, direto no navegador, com os dados da API pública ViaCEP. E conheça o BuscaCep_Las, app gratuito para Android.',
+    faqTitle: 'Perguntas frequentes | BuscaCep_Las',
+    faqDescription:
+      'Respostas sobre o BuscaCep: instalação, busca por CEP e por endereço, cópia, erros, privacidade e suporte.',
+    supportTitle: 'Suporte | BuscaCep_Las',
+    supportDescription: 'Como pedir ajuda com o BuscaCep e o que informar para resolver mais rápido.',
+  },
+  hero: {
+    title: 'Consulte CEPs do Brasil por código ou por endereço.',
+    subtitle: 'O BuscaCep no navegador, do jeito que funciona no app.',
+    independence: 'App independente, sem vínculo com os Correios. Dados da API pública ViaCEP.',
+    noScript: 'A busca neste site precisa de JavaScript. Veja como ela funciona no app:',
+  },
+  search: {
+    tabsLabel: 'Tipo de busca',
+    tabCep: 'Buscar por CEP',
+    tabAddress: 'Buscar por Endereço',
+    labelCep: 'Digite o CEP',
+    hintCep: '00000-000',
+    labelAddress: 'Digite o Endereço',
+    hintUf: 'UF (ex: SP)',
+    hintCity: 'Cidade (mín. 3 caracteres)',
+    hintStreet: 'Logradouro (mín. 3 caracteres)',
+    buttonSearch: 'Buscar',
+    buttonClear: 'Limpar',
+    loading: 'Buscando endereço',
+    validationCep: 'CEP deve conter 8 dígitos',
+    validationUf: 'UF deve ter 2 caracteres',
+    validationCity: 'Cidade deve ter pelo menos 3 caracteres',
+    validationStreet: 'Logradouro deve ter pelo menos 3 caracteres',
+    initial: 'Digite um CEP ou endereço para consultar.',
+    cepNotFound: 'CEP não encontrado',
+    addressNotFound: 'Nenhum endereço encontrado',
+    addressFound: 'Endereço Encontrado',
+    labelCepValue: 'CEP',
+    labelStreet: 'Logradouro',
+    labelNeighborhood: 'Bairro',
+    labelCity: 'Cidade',
+    labelState: 'Estado',
+    labelComplement: 'Complemento',
+    labelDdd: 'DDD',
+    labelIbge: 'Código IBGE',
+    moreDetails: 'Mais detalhes',
+    lessDetails: 'Menos detalhes',
+    copyCep: 'Copiar CEP',
+    copyAddress: 'Copiar endereço',
+    cepCopied: 'CEP copiado',
+    addressCopied: 'Endereço copiado',
+    tapToCopyCep: 'Toque para copiar o CEP',
+    addressesFound: '{n} endereços encontrados',
+    streetNotInformed: 'Logradouro não informado',
+    errorNoConnection: 'Sem conexão com a internet. Verifique sua rede e tente novamente.',
+    errorTimeout: 'A requisição demorou demais. Verifique sua conexão e tente novamente.',
+    errorServerUnavailable: 'Serviço temporariamente indisponível. Tente novamente em instantes.',
+    errorUnexpected: 'Ocorreu um erro inesperado. Tente novamente.',
+    limitReached: 'O ViaCEP mostra no máximo 50 CEPs. Para achar o seu, detalhe mais a rua ou a cidade.',
+    privacyNote: 'A consulta é enviada do seu navegador direto ao ViaCEP. Este site não guarda o que você busca.',
+    clipboardDenied: 'Não foi possível copiar. O texto foi selecionado: use Ctrl+C ou "Copiar".',
+    manualCopyLabel: 'Texto para copiar',
+    tryLabel: 'Exemplos',
+    tryCep: 'Testar com 01001-000',
+    tryAddress: 'Testar com Av. Afonso Pena, BH',
+  },
+  features: {
+    title: 'Duas formas de buscar',
+    intro: 'No app, como neste site: pelo CEP, quando você tem o número, ou pelo endereço, quando só sabe a rua.',
+    byCep: {
+      title: 'Por CEP',
+      text: 'Digite os 8 números e a busca começa sozinha. O app formata o CEP enquanto você digita (00000-000) e mostra logradouro, bairro, cidade e UF.',
+    },
+    byAddress: {
+      title: 'Por endereço',
+      text: 'Não sabe o CEP? Informe a UF, a cidade e o logradouro, com pelo menos 3 caracteres cada. O app lista os CEPs encontrados, até 50 por busca, o limite do ViaCEP.',
+    },
+    result: {
+      title: 'Resultado e cópia',
+      text: 'Copie o CEP ou o endereço completo com um toque. Em "Mais detalhes", veja o estado, o complemento, o DDD e o código IBGE. Na lista, toque num endereço para copiar o CEP.',
+    },
+  },
+  gallery: {
+    title: 'Telas do app',
+    intro: 'Capturas da versão 0.6.0, com dados reais do ViaCEP.',
+    regionLabel: 'Galeria de telas do app',
+    languageNote: 'O app, as telas e o vídeo estão em português.',
+    items: [
+      {
+        title: 'Abertura',
+        alt: 'Tela de abertura com o ícone do BuscaCep, uma lupa com um marcador de local, e o slogan "seu CEP, sem complicação".',
+      },
+      {
+        title: 'Tela inicial',
+        alt: 'Tela inicial com as abas Buscar por CEP e Buscar por Endereço, o campo para digitar o CEP e os botões Buscar e Limpar.',
+      },
+      {
+        title: 'Resultado da busca',
+        alt: 'Busca pelo CEP 01310-100 com o cartão Endereço Encontrado: Avenida Paulista, bairro Bela Vista, São Paulo/SP.',
+      },
+      {
+        title: 'Mais detalhes',
+        alt: 'Cartão do endereço com os botões Copiar CEP e Copiar endereço e os detalhes abertos: estado São Paulo (SP), complemento "de 612 a 1510 - lado par", DDD 11 e código IBGE 3550308.',
+      },
+      {
+        title: 'Busca por endereço',
+        alt: 'Aba Buscar por Endereço preenchida com a UF RJ, a cidade Rio de Janeiro e o logradouro Atlantica.',
+      },
+      {
+        title: 'Lista de CEPs',
+        alt: 'Lista com 10 endereços encontrados na Avenida Atlântica, em Copacabana, Rio de Janeiro/RJ, cada um com o seu CEP e um ícone de copiar.',
+      },
+      {
+        title: 'Fonte dos dados',
+        alt: 'Tela Configurações com os quadros Sobre o BuscaCep, Fonte dos dados, com o link para viacep.com.br, e Aviso importante, que explica que o app é independente e não tem vínculo com os Correios, o IBGE ou o governo.',
+      },
+      {
+        title: 'Versão e desenvolvedor',
+        alt: 'Fim da tela Configurações com o quadro Desenvolvedor, o link leankar.dev e a versão 0.6.0 (4).',
+      },
+    ],
+  },
+  video: {
+    title: 'Veja o BuscaCep em ação',
+    intro: 'Um vídeo curto com a busca por CEP, a busca por endereço e a cópia do resultado, gravado no app.',
+    caption: 'Vídeo de 56 segundos, sem narração: só música e efeitos sonoros.',
+    unsupported: 'Seu navegador não reproduz este vídeo. A transcrição ao lado descreve cada cena.',
+    transcriptTitle: 'Transcrição do vídeo',
+    transcriptIntro: 'O vídeo não tem fala. Abaixo, o que aparece em cada cena e o texto escrito na tela.',
+    onScreen: 'Texto na tela',
+    scenes: [
+      'Fundo escuro com nomes de ruas e CEPs flutuando.',
+      'O ícone do app aparece com o nome e o slogan, seguidos de três selos.',
+      'Num celular, alguém digita 01001000. O app formata o número e mostra sozinho o resultado: Praça da Sé, bairro Sé, São Paulo/SP.',
+      'Um toque em "Copiar CEP" mostra o aviso do sistema e a confirmação "CEP copiado".',
+      '"Mais detalhes" se abre com o estado, o complemento (lado ímpar), o DDD 11 e o código IBGE 3550308.',
+      'Só texto, sobre fundo escuro.',
+      'Na aba "Buscar por Endereço", alguém preenche MG, Belo Horizonte e Avenida Afonso Pena.',
+      'A lista de resultados rola. No momento da gravação, eram 32 endereços.',
+      'Um toque num item da lista copia o CEP.',
+      'A tela real de Configurações aparece com selos sobre o app; os CEPs vêm de todo o Brasil, pela API ViaCEP.',
+      'Encerramento com o ícone, um QR code e o endereço do app na Google Play. O botão "Instalar agora" é desenho, não um link.',
+    ],
+  },
+  privacy: {
+    title: 'Privacidade e fonte dos dados',
+    intro: 'O que acontece com o CEP ou o endereço que você digita, no app e neste site.',
+    app: {
+      title: 'No app',
+      items: [
+        'Envia só o CEP ou o endereço que você digita, direto do aparelho para o ViaCEP.',
+        'Não grava as buscas no aparelho: elas ficam na memória até você limpar ou fechar o app.',
+        'Não tem cadastro nem login.',
+        'Só pede acesso à internet.',
+      ],
+      link: 'Política de privacidade do app',
+    },
+    site: {
+      title: 'Neste site',
+      items: [
+        'A busca vai do seu navegador direto ao ViaCEP. O site não guarda o que você busca.',
+        'O tema que você escolher fica salvo no seu navegador.',
+        'O site usa o Google Analytics, com cookies, para contar visitas. Nenhum CEP ou endereço vai para ele.',
+      ],
+      link: 'Privacidade deste site',
+    },
+    source: {
+      title: 'Fonte dos dados',
+      items: [
+        'Os endereços vêm da API pública ViaCEP. A exatidão e a disponibilidade dependem desse serviço.',
+        'O BuscaCep é independente: não tem vínculo com os Correios, o IBGE ou o governo.',
+      ],
+      link: 'Conhecer o ViaCEP',
+    },
+  },
+  requirements: {
+    title: 'Requisitos',
+    rows: [
+      { label: 'Sistema', value: 'Android 7.0 ou superior' },
+      { label: 'Aparelhos', value: 'Celulares e tablets, em pé ou deitados' },
+      { label: 'Conexão', value: 'Internet, para cada busca' },
+      { label: 'Preço', value: 'Gratuito, sem anúncios e sem compras no app' },
+      { label: 'Conta', value: 'Não precisa de cadastro nem login' },
+      { label: 'Idioma do app', value: 'Português do Brasil' },
+      { label: 'Versão atual', value: '0.6.0' },
+    ],
+  },
+  about: {
+    title: 'Sobre o BuscaCep',
+    paragraphs: [
+      'O BuscaCep nasceu de um incômodo pequeno: preencher o endereço numa compra on-line sem saber o CEP de cor. Por isso a tela é direta: digite, veja o resultado e copie.',
+      'A busca por endereço atende quem sabe a rua, mas não o CEP: basta informar a UF, a cidade e o logradouro.',
+      'O app é feito em Flutter e consulta a API ViaCEP direto do aparelho, sem servidor intermediário.',
+    ],
+    developer: 'Desenvolvido pela Leankar.dev',
+  },
+  faqPreview: {
+    title: 'Perguntas frequentes',
+    all: 'Ver todas as perguntas',
+  },
+  download: {
+    title: 'Tenha o BuscaCep no celular',
+    text: 'Instale grátis e consulte CEPs pelo app, com cópia em um toque.',
+  },
+  faq: {
+    title: 'Perguntas frequentes',
+    intro: 'Respostas sobre o app BuscaCep e sobre a busca deste site.',
+    indexLabel: 'Categorias',
+    notFoundTitle: 'Não achou a resposta?',
+    notFoundText: 'Escreva para o suporte. Na página de suporte está o que informar.',
+    categories: {
+      install: 'Instalação',
+      cep: 'Busca por CEP',
+      address: 'Busca por endereço',
+      result: 'Resultado e cópia',
+      errors: 'Erros comuns',
+      privacy: 'Privacidade',
+      independence: 'Independência e dados',
+      support: 'Suporte',
+    },
+    questions: {
+      where: {
+        q: 'Onde baixo o BuscaCep?',
+        a: 'Na Google Play, onde ele aparece como BuscaCep_Las. Use o botão "Disponível no Google Play" desta página.',
+      },
+      devices: {
+        q: 'Em quais aparelhos ele funciona?',
+        a: 'Em celulares e tablets com Android 7.0 ou superior. Não há versão para iPhone.',
+      },
+      free: {
+        q: 'O app é gratuito?',
+        a: 'Sim. É gratuito, sem anúncios e sem compras no app.',
+      },
+      account: {
+        q: 'Preciso criar uma conta?',
+        a: 'Não. O app não tem cadastro nem login.',
+      },
+      language: {
+        q: 'Em que idioma está o app?',
+        a: 'Somente em português do Brasil. Este site tem versões em inglês e em espanhol, mas o app não.',
+      },
+      cepHow: {
+        q: 'Como busco pelo CEP?',
+        a: 'Na aba "Buscar por CEP", digite os 8 números. O app formata como 00000-000 e busca sozinho ao completar os 8 dígitos. Também dá para tocar em "Buscar".',
+      },
+      cepNothing: {
+        q: 'Digitei o CEP e nada aconteceu. Por quê?',
+        a: 'O app só faz a consulta com os 8 dígitos completos. Com menos, ele não busca. Confira se faltou algum número.',
+      },
+      addressHow: {
+        q: 'Como funciona a busca por endereço?',
+        a: 'Na aba "Buscar por Endereço", informe a UF (2 letras, como SP), a cidade e o logradouro, os dois com pelo menos 3 caracteres, e toque em "Buscar". Com um resultado, aparece o cartão do endereço; com mais, uma lista.',
+      },
+      addressLimit: {
+        q: 'Por que aparecem no máximo 50 resultados?',
+        a: 'É o limite do ViaCEP para a busca por endereço. Se o CEP que você procura não aparecer, detalhe mais o nome do logradouro ou da cidade.',
+      },
+      addressMany: {
+        q: 'Por que a mesma rua tem vários CEPs?',
+        a: 'Ruas longas costumam ter um CEP por trecho ou por lado, com números pares e ímpares. Ao buscar um desses CEPs, o campo "Complemento", em "Mais detalhes", diz a que trecho ele se refere, como "de 612 a 1510 - lado par".',
+      },
+      resultWhat: {
+        q: 'O que aparece no resultado?',
+        a: 'O CEP em destaque, o logradouro, o bairro e a cidade com a UF. Em "Mais detalhes": o estado, o complemento, o DDD e o código IBGE do município. Campos que o ViaCEP não informa não aparecem.',
+      },
+      resultCopy: {
+        q: 'Como copio o CEP ou o endereço?',
+        a: 'No cartão do resultado, toque em "Copiar CEP" ou em "Copiar endereço". O endereço vem numa linha só: logradouro, bairro, cidade - UF e CEP. Na lista, toque no endereço para copiar o CEP dele.',
+      },
+      errorNotFound: {
+        q: 'O que significa "CEP não encontrado"?',
+        a: 'O ViaCEP não tem esse CEP na base dele. Confira os números. Na busca por endereço, a mensagem é "Nenhum endereço encontrado": tente outra grafia da rua ou da cidade.',
+      },
+      errorConnection: {
+        q: 'Apareceu "Sem conexão" ou "Serviço temporariamente indisponível". E agora?',
+        a: '"Sem conexão" indica que o aparelho está sem internet: confira o Wi-Fi ou os dados móveis. "Serviço temporariamente indisponível" indica um problema no ViaCEP: espere um pouco e tente de novo.',
+      },
+      errorInternet: {
+        q: 'Preciso de internet para usar o app?',
+        a: 'Sim. Cada busca consulta o ViaCEP pela internet.',
+      },
+      privacyStores: {
+        q: 'O app guarda minhas buscas?',
+        a: 'Não. O que você digita fica só na memória do app até você limpar ou fechar. Nada é gravado no aparelho.',
+      },
+      privacyWhere: {
+        q: 'Para onde vai o CEP que eu digito?',
+        a: 'Direto do seu aparelho para o ViaCEP, que devolve o endereço. Os detalhes estão na política de privacidade do app.',
+      },
+      privacySite: {
+        q: 'E este site, o que faz com a minha busca?',
+        a: 'A busca vai do seu navegador direto ao ViaCEP, e o site não guarda o que você busca. O site usa o Google Analytics para contar visitas, sem dados das buscas, e salva no navegador o tema que você escolher.',
+      },
+      independenceTies: {
+        q: 'O BuscaCep tem vínculo com os Correios ou com o governo?',
+        a: 'Não. É um app independente, sem vínculo com os Correios, o IBGE ou qualquer órgão de governo.',
+      },
+      independenceData: {
+        q: 'De onde vêm os dados?',
+        a: 'Da API pública ViaCEP (viacep.com.br). A exatidão e a atualização dos dados dependem desse serviço.',
+      },
+      supportReport: {
+        q: 'Como relato um problema?',
+        a: 'Mande um e-mail para o suporte. A página de suporte diz o que informar para resolver mais rápido.',
+      },
+      supportVersion: {
+        q: 'Onde vejo a versão do app?',
+        a: 'Toque na engrenagem, no alto da tela inicial, para abrir Configurações. A versão aparece no fim da tela, como "Versão 0.6.0 (4)".',
+      },
+    },
+    links: {
+      policy: 'Política de privacidade do app',
+      sitePrivacy: 'Privacidade deste site',
+      support: 'Página de suporte',
+    },
+  },
+  supportPage: {
+    title: 'Suporte',
+    intro: 'Precisa de ajuda com o BuscaCep? Antes de escrever, veja se uma destas respostas resolve.',
+    beforeTitle: 'Antes de escrever',
+    infoTitle: 'O que informar',
+    infoItems: [
+      'O modelo do aparelho.',
+      'A versão do Android.',
+      'A versão do app: abra Configurações (a engrenagem no alto da tela inicial) e veja no fim da tela, como "Versão 0.6.0 (4)".',
+      'O CEP ou o endereço que você buscou, se quiser contar.',
+      'A mensagem que apareceu na tela.',
+    ],
+    contactTitle: 'Fale com a gente',
+    contactText: 'Mande um e-mail com essas informações.',
+    sendEmail: 'Enviar e-mail',
+    emailLabel: 'E-mail de suporte',
+    mailSubject: 'BuscaCep - suporte',
+  },
+  notFound: {
+    title: 'Página não encontrada',
+    text: 'O endereço que você abriu não existe neste site.',
+    home: 'Ir para o início',
+    faq: 'Ver perguntas frequentes',
+    languages: 'Idiomas',
+  },
+  og: {
+    chips: ['Gratuito', 'Sem anúncios', 'Dados do ViaCEP'],
+  },
+};
+
+export type Dictionary = typeof ptBr;
+
+export default ptBr;

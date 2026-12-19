@@ -1,0 +1,16 @@
+export const forbidden = [
+  /\b10 ?(s|seg|segundos|seconds)\b/i,
+  /mantid[oa] pela comunidade|community[- ]maintained|mantenid[oa] por la comunidad/i,
+  /viacep[^.]{0,60}(do governo|government|del gobierno)/i,
+  /todos os CEPs|qualquer CEP|all CEPs|every CEP|any CEP|any (brazilian )?postal code|todos los CEP|cualquier CEP/i,
+  /\boffline\b|funciona (sem|sin) (internet|conex)|works without (an )?internet/i,
+  /\boficial\b|\bofficial\b/i,
+  /favorit|\bgps\b|hist[óo]rico de (buscas|consultas)|search history|historial de b[úu]squedas/i,
+  /n[ãa]o coletamos|we (do not|don't) collect|no recopilamos/i,
+  /100 ?% ?(segur|secure|privad|private)|an[ôóo]nim|anonymous/i,
+  /ponta[ -]a[ -]ponta|end-to-end|extremo a extremo/i,
+  /tempo real|real[- ]time|tiempo real/i,
+  /\d+\+? ?(downloads|descargas)|\bestrelas\b|\bstars\b|\bestrellas\b|avalia[çc][õo]es|\breviews\b|rese[ñn]as/i,
+  /ilimitad|unlimited|sem limite de consultas|no limit/i,
+  /milh(ão|ões) de CEPs|million CEPs|millones de CEP|1\.6\d\d\.\d{3}/i,
+];

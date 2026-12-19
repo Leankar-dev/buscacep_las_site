@@ -1,0 +1,49 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import type { Locale } from '@/i18n/config';
+import { faqAnchor, faqLinks, type FaqQuestionId } from '@/i18n/faq';
+import { appPrivacyUrl, getDictionary, localizedPath, sitePrivacyUrl } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  questions: readonly FaqQuestionId[];
+  headingLevel?: 'h3' | 'h4';
+  withAnchors?: boolean;
+}
+
+const { locale, questions, headingLevel = 'h3', withAnchors = false } = Astro.props;
+const t = getDictionary(locale);
+const Heading = headingLevel;
+
+const hrefs = {
+  policy: appPrivacyUrl(locale),
+  sitePrivacy: sitePrivacyUrl(locale),
+  support: localizedPath(locale, 'support'),
+};
+---
+
+<div class="flex flex-col gap-3" data-faq-list>
+  {
+    questions.map((id) => {
+      const link = faqLinks[id];
+      return (
+        <details class="group card" id={withAnchors ? faqAnchor(id) : undefined} data-faq={id}>
+          <summary class="flex min-h-12 list-none items-center justify-between gap-3 rounded-xl px-4 py-3 [&::-webkit-details-marker]:hidden">
+            <Heading class="text-base font-semibold">{t.faq.questions[id].q}</Heading>
+            <Icon name="chevron" class="size-5 shrink-0 transition-transform group-open:rotate-180" />
+          </summary>
+          <div class="border-t border-border-decor px-4 pb-4 pt-3">
+            <p>{t.faq.questions[id].a}</p>
+            {link && (
+              <p class="mt-3">
+                <a href={hrefs[link]} class="link inline-flex min-h-11 items-center">
+                  {t.faq.links[link]}
+                </a>
+              </p>
+            )}
+          </div>
+        </details>
+      );
+    })
+  }
+</div>

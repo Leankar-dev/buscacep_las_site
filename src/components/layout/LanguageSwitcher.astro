@@ -1,0 +1,68 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { localeMeta, locales, type Locale } from '@/i18n/config';
+import { getDictionary, localizedPath, type Page } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  page: Page;
+  variant: 'menu' | 'list';
+}
+
+const { locale, page, variant } = Astro.props;
+const t = getDictionary(locale);
+
+const options = locales.map((option) => ({
+  label: localeMeta[option].label,
+  lang: localeMeta[option].lang,
+  href: localizedPath(option, page),
+  current: option === locale,
+}));
+---
+
+{
+  variant === 'menu' ? (
+    <details class="relative" data-language-menu>
+      <summary class="flex min-h-11 list-none items-center gap-1 rounded-lg border border-border bg-surface px-3 text-label text-text hover:bg-sunken [&::-webkit-details-marker]:hidden">
+        <span aria-hidden="true">{localeMeta[locale].shortLabel}</span>
+        <span class="sr-only">
+          {t.language.label}: {localeMeta[locale].label}
+        </span>
+        <Icon name="chevron" class="size-4" />
+      </summary>
+      <ul class="card mt-2 min-w-48 p-1 lg:absolute lg:right-0 lg:z-30">
+        {options.map((option) => (
+          <li>
+            <a
+              href={option.href}
+              lang={option.lang}
+              hreflang={option.lang}
+              aria-current={option.current ? 'page' : undefined}
+              data-language-link
+              class="flex min-h-11 items-center rounded-md px-3 text-text hover:bg-sunken aria-[current=page]:font-bold aria-[current=page]:underline aria-[current=page]:underline-offset-4"
+            >
+              {option.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  ) : (
+    <ul class="flex flex-col" aria-label={t.language.label}>
+      {options.map((option) => (
+        <li>
+          <a
+            href={option.href}
+            lang={option.lang}
+            hreflang={option.lang}
+            aria-current={option.current ? 'page' : undefined}
+            data-language-link
+            class="inline-flex min-h-11 items-center text-text underline-offset-4 hover:underline aria-[current=page]:font-bold aria-[current=page]:underline"
+          >
+            {option.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

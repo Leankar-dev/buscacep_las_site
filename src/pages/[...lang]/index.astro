@@ -1,0 +1,47 @@
+---
+import { screenIndex, screens } from '@/assets/screens';
+import About from '@/components/sections/About.astro';
+import DownloadCTA from '@/components/sections/DownloadCTA.astro';
+import FaqPreview from '@/components/sections/FaqPreview.astro';
+import FeatureShowcase from '@/components/sections/FeatureShowcase.astro';
+import Hero from '@/components/sections/Hero.astro';
+import PrivacyBand from '@/components/sections/PrivacyBand.astro';
+import Requirements from '@/components/sections/Requirements.astro';
+import ScreenshotGallery from '@/components/sections/ScreenshotGallery.astro';
+import VideoSection from '@/components/sections/VideoSection.astro';
+import type { Locale } from '@/i18n/config';
+import { getDictionary, getLocalePaths } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = getLocalePaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const t = getDictionary(locale);
+const shot = (index: number) => ({ image: screens[index], alt: t.gallery.items[index].alt });
+---
+
+<BaseLayout locale={locale} page="home" title={t.meta.homeTitle} description={t.meta.homeDescription}>
+  <Hero locale={locale} />
+  <FeatureShowcase
+    id="recursos"
+    title={t.features.title}
+    intro={t.features.intro}
+    tone="sunken"
+    items={[
+      { ...t.features.byCep, ...shot(screenIndex.home) },
+      { ...t.features.byAddress, ...shot(screenIndex.addressList) },
+    ]}
+  />
+  <FeatureShowcase
+    id="resultado"
+    title={t.features.result.title}
+    items={[{ text: t.features.result.text, ...shot(screenIndex.addressDetails) }]}
+  />
+  <ScreenshotGallery locale={locale} />
+  <VideoSection locale={locale} />
+  <PrivacyBand locale={locale} />
+  <Requirements locale={locale} />
+  <About locale={locale} />
+  <FaqPreview locale={locale} />
+  <DownloadCTA locale={locale} />
+</BaseLayout>

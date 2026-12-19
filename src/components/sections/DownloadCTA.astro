@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import appIcon from '@/assets/brand/app-icon.png';
+import StoreBlock from '@/components/ui/StoreBlock.astro';
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<section id="baixar" aria-labelledby="baixar-title" class="section-spacing">
+  <div class="container-page">
+    <div class="card flex flex-col items-start gap-6 p-6 md:flex-row md:items-center md:p-10">
+      <Image src={appIcon} alt="" width={192} height={192} format="webp" class="size-[96px] shrink-0 rounded-[22px]" />
+      <div class="flex flex-col gap-4">
+        <h2 id="baixar-title" class="text-h2">{t.download.title}</h2>
+        <p class="text-lead text-text-soft">{t.download.text}</p>
+        <StoreBlock locale={locale} />
+      </div>
+    </div>
+  </div>
+</section>

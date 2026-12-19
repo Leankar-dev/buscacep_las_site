@@ -1,0 +1,31 @@
+---
+import en from '@/assets/brand/google-play/Badge_GetItOnGP_enus_Digital_Fullcolor_GooglePlay.svg';
+import es from '@/assets/brand/google-play/Badge_GetItOnGP_eses_Digital_Fullcolor_GooglePlay.svg';
+import ptBr from '@/assets/brand/google-play/Badge_GetItOnGP_ptbr_Digital_Fullcolor_GooglePlay.svg';
+import type { Locale } from '@/i18n/config';
+import { getDictionary, playStoreUrl } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  size?: 'md' | 'lg';
+}
+
+const badges = { 'pt-br': ptBr, en, es };
+const aspectRatio = 238.96 / 70.87;
+const heights = { md: 48, lg: 56 } as const;
+const classes = { md: 'h-[48px] w-[162px]', lg: 'h-[56px] w-[189px]' } as const;
+
+const { locale, size = 'lg' } = Astro.props;
+const t = getDictionary(locale);
+const height = heights[size];
+---
+
+<a href={playStoreUrl(locale)} class="inline-flex shrink-0 rounded-md" data-play-badge>
+  <img
+    src={badges[locale].src}
+    alt={t.store.badgeAlt}
+    width={Math.round(height * aspectRatio)}
+    height={height}
+    class={classes[size]}
+  />
+</a>

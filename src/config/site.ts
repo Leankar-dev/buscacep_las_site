@@ -1,0 +1,26 @@
+export const site = {
+  name: 'BuscaCep',
+  storeName: 'BuscaCep_Las',
+  slogan: 'seu CEP, sem complicação',
+  developer: 'Leankar.dev',
+  developerUrl: 'https://leankar.dev',
+  supportEmail: 'leankar.dev@gmail.com',
+  playStoreUrl: 'https://play.google.com/store/apps/details?id=dev.leankar.buscaceplas',
+  currentPrivacyUrl: 'https://leankar-dev.github.io/busca_cep_app_privacy_policy/',
+  privacyApproved: false,
+  viaCepUrl: 'https://viacep.com.br',
+  minAndroid: '7.0',
+  appVersion: '0.6.0',
+  analytics: {
+    measurementId: 'G-8V438JPJTN',
+    hostname: 'buscacep.leankar.dev',
+  },
+  video: {
+    src: '/video/buscacep.mp4',
+    poster: '/video/buscacep-poster.jpg',
+    uploadDate: '2026-11-01',
+    duration: 'PT56S',
+    width: 1280,
+    height: 720,
+  },
+} as const;

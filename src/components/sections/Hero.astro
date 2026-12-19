@@ -1,0 +1,53 @@
+---
+import { screenIndex, screens } from '@/assets/screens';
+import Icon from '@/components/ui/Icon.astro';
+import PhoneFrame from '@/components/ui/PhoneFrame.astro';
+import Search from '@/components/ui/Search.astro';
+import StoreBlock from '@/components/ui/StoreBlock.astro';
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const shot = screenIndex.cepResult;
+---
+
+<section id="busca" aria-labelledby="hero-title" class="hero-glow">
+  <div class="container-page grid grid-cols-[minmax(0,1fr)] items-start gap-10 py-10 md:py-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16 lg:py-16 xl:grid-cols-[minmax(0,1fr)_21rem]">
+    <div class="w-full max-w-[40rem] lg:max-w-none">
+      <h1 id="hero-title" class="text-display">{t.hero.title}</h1>
+      <p class="mt-4 text-lead text-text-soft">{t.hero.subtitle}</p>
+
+      <div class="mt-8">
+        <Search locale={locale} />
+        <div class="js:hidden" data-no-script>
+          <p class="text-lead">{t.hero.noScript}</p>
+          <PhoneFrame
+            image={screens[shot]}
+            alt={t.gallery.items[shot].alt}
+            sizes="(min-width: 768px) 1px, 16rem"
+            class="mx-auto mt-6 w-full max-w-[16rem] md:hidden"
+          />
+        </div>
+      </div>
+
+      <p class="mt-6 flex items-start gap-2 text-sm text-text-soft" data-hero-independence>
+        <Icon name="info" class="mt-0.5 size-5 shrink-0" />
+        <span>{t.hero.independence}</span>
+      </p>
+      <StoreBlock locale={locale} class="mt-6" />
+    </div>
+
+    <div class="mx-auto hidden w-full max-w-[18rem] md:block lg:sticky lg:top-24 lg:max-w-none" data-hero-shot>
+      <PhoneFrame
+        image={screens[shot]}
+        alt={t.gallery.items[shot].alt}
+        sizes="(min-width: 1280px) 21rem, (min-width: 768px) 19rem, 1px"
+      />
+    </div>
+  </div>
+</section>

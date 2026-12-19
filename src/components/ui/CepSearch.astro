@@ -1,0 +1,36 @@
+---
+import type { Dictionary } from '@/i18n/pt-br';
+import Icon from './Icon.astro';
+import SearchActions from './SearchActions.astro';
+
+interface Props {
+  strings: Dictionary['search'];
+}
+
+const { strings } = Astro.props;
+---
+
+<div role="tabpanel" id="panel-cep" aria-labelledby="tab-cep" data-panel="cep">
+  <form data-form="cep" novalidate>
+    <label for="cep-input" class="text-label text-text-soft">{strings.labelCep}</label>
+    <div class="relative mt-2">
+      <Icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-text-soft" />
+      <input
+        id="cep-input"
+        name="cep"
+        type="text"
+        inputmode="numeric"
+        autocomplete="postal-code"
+        spellcheck="false"
+        placeholder={strings.hintCep}
+        class="field pl-11 text-lg tabular-nums"
+        data-input="cep"
+      />
+    </div>
+    <p id="cep-error" class="mt-2 flex items-start gap-2 text-error" data-error-for="cep" hidden>
+      <Icon name="alert" class="mt-0.5 size-5 shrink-0" />
+      <span data-error-text></span>
+    </p>
+    <SearchActions strings={strings} />
+  </form>
+</div>

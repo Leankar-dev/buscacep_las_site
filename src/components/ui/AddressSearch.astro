@@ -1,0 +1,85 @@
+---
+import type { Dictionary } from '@/i18n/pt-br';
+import Icon, { type IconName } from './Icon.astro';
+import SearchActions from './SearchActions.astro';
+
+interface Props {
+  strings: Dictionary['search'];
+}
+
+const { strings } = Astro.props;
+
+const fields: {
+  id: 'uf' | 'city' | 'street';
+  label: string;
+  icon: IconName;
+  autocomplete: string;
+  extra: Record<string, string | number>;
+  wrapper: string;
+}[] = [
+  {
+    id: 'uf',
+    label: strings.hintUf,
+    icon: 'flag',
+    autocomplete: 'address-level1',
+    extra: { maxlength: 2, autocapitalize: 'characters' },
+    wrapper: 'sm:col-span-1',
+  },
+  {
+    id: 'city',
+    label: strings.hintCity,
+    icon: 'city',
+    autocomplete: 'address-level2',
+    extra: { autocapitalize: 'words' },
+    wrapper: 'sm:col-span-2',
+  },
+  {
+    id: 'street',
+    label: strings.hintStreet,
+    icon: 'sign',
+    autocomplete: 'address-line1',
+    extra: { autocapitalize: 'words' },
+    wrapper: 'sm:col-span-3',
+  },
+];
+---
+
+<div role="tabpanel" id="panel-address" aria-labelledby="tab-address" data-panel="address" hidden>
+  <form data-form="address" novalidate>
+    <fieldset>
+      <legend class="text-label text-text-soft">{strings.labelAddress}</legend>
+      <div class="mt-2 grid grid-cols-1 gap-x-3 gap-y-3 sm:grid-cols-3">
+        {
+          fields.map((field) => (
+            <div class={field.wrapper}>
+              <label for={`${field.id}-input`} class="text-sm font-medium">
+                {field.label}
+              </label>
+              <div class="relative mt-1">
+                <Icon
+                  name={field.icon}
+                  class="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-text-soft"
+                />
+                <input
+                  id={`${field.id}-input`}
+                  name={field.id}
+                  type="text"
+                  autocomplete={field.autocomplete}
+                  spellcheck="false"
+                  class="field pl-11"
+                  data-input={field.id}
+                  {...field.extra}
+                />
+              </div>
+              <p id={`${field.id}-error`} class="mt-1 flex items-start gap-2 text-error" data-error-for={field.id} hidden>
+                <Icon name="alert" class="mt-0.5 size-5 shrink-0" />
+                <span data-error-text></span>
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </fieldset>
+    <SearchActions strings={strings} />
+  </form>
+</div>

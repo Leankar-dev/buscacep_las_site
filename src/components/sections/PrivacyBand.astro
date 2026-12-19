@@ -1,0 +1,49 @@
+---
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import { site } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { appPrivacyUrl, getDictionary, sitePrivacyUrl } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+
+const columns: { key: string; icon: IconName; title: string; items: string[]; link: string; href: string }[] = [
+  { key: 'app', icon: 'smartphone', ...t.privacy.app, href: appPrivacyUrl(locale) },
+  { key: 'site', icon: 'shield', ...t.privacy.site, href: sitePrivacyUrl(locale) },
+  { key: 'source', icon: 'database', ...t.privacy.source, href: site.viaCepUrl },
+];
+---
+
+<section id="privacidade" aria-labelledby="privacidade-title" class="section-spacing">
+  <div class="container-page">
+    <SectionHeader id="privacidade-title" title={t.privacy.title} intro={t.privacy.intro} />
+    <div class="mt-10 grid gap-6 lg:grid-cols-3">
+      {
+        columns.map((column) => (
+          <div class="card flex flex-col p-6" data-privacy={column.key}>
+            <h3 class="flex items-center gap-3 text-h3">
+              <Icon name={column.icon} class="size-6 shrink-0 text-accent" />
+              {column.title}
+            </h3>
+            <ul class="mt-4 flex flex-1 flex-col gap-3">
+              {column.items.map((item) => (
+                <li class="flex items-start gap-2">
+                  <Icon name="check" class="mt-1 size-5 shrink-0 text-accent" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <a href={column.href} class="link mt-5 inline-flex min-h-11 items-center">
+              {column.link}
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

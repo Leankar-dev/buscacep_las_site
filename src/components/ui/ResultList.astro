@@ -1,0 +1,42 @@
+---
+import type { Dictionary } from '@/i18n/pt-br';
+import Icon from './Icon.astro';
+
+interface Props {
+  strings: Dictionary['search'];
+}
+
+const { strings } = Astro.props;
+---
+
+<template id="tpl-list">
+  <section aria-labelledby="list-title" data-list>
+    <h2 id="list-title" class="text-label text-text-soft" data-count></h2>
+    <p class="mt-3 flex items-start gap-2 rounded-lg border border-warning p-3 text-warning" data-limit hidden>
+      <Icon name="info" class="mt-0.5 size-5 shrink-0" />
+      <span>{strings.limitReached}</span>
+    </p>
+    <ul class="mt-3 grid gap-3" data-items></ul>
+  </section>
+</template>
+
+<template id="tpl-item">
+  <li>
+    <button
+      type="button"
+      class="card flex w-full items-center gap-4 p-4 text-left transition-colors hover:border-border"
+      data-item
+    >
+      <span class="flex size-11 shrink-0 items-center justify-center rounded-md bg-accent-surface text-accent">
+        <Icon name="pin" />
+      </span>
+      <span class="flex min-w-0 flex-1 flex-col items-start gap-1">
+        <span class="font-semibold [overflow-wrap:anywhere]" data-item-street></span>
+        <span class="text-text-soft [overflow-wrap:anywhere]" data-item-place></span>
+        <span class="rounded-sm bg-accent-surface px-2 py-0.5 font-bold tabular-nums text-accent" data-item-cep></span>
+        <span class="sr-only">{strings.tapToCopyCep}</span>
+      </span>
+      <Icon name="copy" class="size-5 shrink-0 text-text-soft" />
+    </button>
+  </li>
+</template>

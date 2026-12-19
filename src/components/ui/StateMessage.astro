@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  text?: string;
+}
+
+const { text = '' } = Astro.props;
+const icons = ['search', 'alert', 'wifi-off', 'clock'] as const;
+---
+
+<div
+  class="card flex min-h-[22rem] flex-col items-center justify-center gap-4 p-6 text-center text-text-soft data-[tone=error]:text-error data-[tone=warning]:text-warning"
+  data-state
+  data-tone="neutral"
+>
+  <span class="flex size-16 items-center justify-center rounded-full bg-sunken">
+    {
+      icons.map((icon) => (
+        <span data-state-icon={icon} class:list={[icon !== 'search' && 'hidden']}>
+          <Icon name={icon} class="size-8" />
+        </span>
+      ))
+    }
+  </span>
+  <p class="max-w-sm text-lead" data-state-text>{text}</p>
+</div>

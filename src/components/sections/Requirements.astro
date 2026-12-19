@@ -1,0 +1,28 @@
+---
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<section id="requisitos" aria-labelledby="requisitos-title" class="section-spacing bg-sunken">
+  <div class="container-page grid gap-10 lg:grid-cols-2 lg:gap-16">
+    <SectionHeader id="requisitos-title" title={t.requirements.title} />
+    <dl class="card divide-y divide-border-decor">
+      {
+        t.requirements.rows.map((row) => (
+          <div class="grid gap-1 p-4 sm:grid-cols-[11rem_1fr] sm:gap-4">
+            <dt class="font-semibold">{row.label}</dt>
+            <dd class="text-text-soft">{row.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

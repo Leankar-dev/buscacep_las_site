@@ -1,0 +1,61 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+import { themeChoices } from '@/lib/theme';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const icons = { auto: 'auto', light: 'sun', dark: 'moon' } as const;
+const labels = Object.fromEntries(themeChoices.map((choice) => [choice, `${t.theme.label}: ${t.theme[choice]}`]));
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  data-choice="auto"
+  data-labels={JSON.stringify(labels)}
+  data-names={JSON.stringify(t.theme)}
+  aria-label={labels.auto}
+  class="hidden min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-border bg-surface px-2.5 text-label text-text hover:bg-sunken js:inline-flex"
+>
+  {
+    themeChoices.map((choice) => (
+      <span data-theme-icon={choice} class:list={[choice !== 'auto' && 'hidden']}>
+        <Icon name={icons[choice]} />
+      </span>
+    ))
+  }
+  <span data-theme-name class="lg:hidden xl:inline">{t.theme.auto}</span>
+</button>
+
+<script>
+  import { applyThemeChoice, nextThemeChoice, readThemeChoice, type ThemeChoice } from '@/lib/theme';
+
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  const show = (choice: ThemeChoice) => {
+    if (!toggle) return;
+    const labels = JSON.parse(toggle.dataset.labels ?? '{}') as Record<ThemeChoice, string>;
+    const names = JSON.parse(toggle.dataset.names ?? '{}') as Record<ThemeChoice, string>;
+    toggle.dataset.choice = choice;
+    toggle.setAttribute('aria-label', labels[choice]);
+    toggle.querySelectorAll<HTMLElement>('[data-theme-icon]').forEach((icon) => {
+      icon.classList.toggle('hidden', icon.dataset.themeIcon !== choice);
+    });
+    const name = toggle.querySelector('[data-theme-name]');
+    if (name) name.textContent = names[choice];
+  };
+
+  show(readThemeChoice());
+
+  toggle?.addEventListener('click', () => {
+    const choice = nextThemeChoice((toggle.dataset.choice as ThemeChoice) ?? 'auto');
+    applyThemeChoice(choice);
+    show(choice);
+  });
+</script>

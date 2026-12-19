@@ -1,0 +1,24 @@
+---
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import type { Locale } from '@/i18n/config';
+import { homeFaq } from '@/i18n/faq';
+import { getDictionary, localizedPath } from '@/i18n/utils';
+import FAQList from './FAQList.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<section id="perguntas" aria-labelledby="perguntas-title" class="section-spacing bg-sunken">
+  <div class="container-page grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+    <div>
+      <SectionHeader id="perguntas-title" title={t.faqPreview.title} />
+      <a href={localizedPath(locale, 'faq')} class="link mt-4 inline-flex min-h-11 items-center">{t.faqPreview.all}</a>
+    </div>
+    <FAQList locale={locale} questions={homeFaq} />
+  </div>
+</section>

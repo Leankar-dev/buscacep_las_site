@@ -1,0 +1,225 @@
+@import 'tailwindcss';
+
+@custom-variant js (&:where(.js, .js *));
+
+@theme inline {
+  --color-bg: var(--tok-bg);
+  --color-surface: var(--tok-surface);
+  --color-sunken: var(--tok-sunken);
+  --color-text: var(--tok-text);
+  --color-text-soft: var(--tok-text-soft);
+  --color-link: var(--tok-link);
+  --color-primary: var(--tok-primary);
+  --color-on-primary: var(--tok-on-primary);
+  --color-primary-hover: var(--tok-primary-hover);
+  --color-primary-edge: var(--tok-primary-edge);
+  --color-accent: var(--tok-accent);
+  --color-accent-surface: var(--tok-accent-surface);
+  --color-warning: var(--tok-warning);
+  --color-error: var(--tok-error);
+  --color-border: var(--tok-border);
+  --color-border-decor: var(--tok-border-decor);
+  --color-focus: var(--tok-focus);
+  --color-frame: var(--tok-frame);
+  --shadow-card: var(--tok-shadow);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1rem;
+
+  @media (min-width: 48rem) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border-decor);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :where(h1, h2, h3, h4) {
+    hyphens: auto;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: var(--color-text-soft);
+    opacity: 1;
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0ms !important;
+    }
+  }
+}
+
+@utility text-display {
+  font-size: clamp(2rem, 1.5rem + 2.5vw, 3.25rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@utility text-h2 {
+  font-size: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+@utility text-h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+@utility text-lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+@utility text-label {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+@utility text-caption {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+@utility text-value {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility link {
+  color: var(--color-link);
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@utility section-spacing {
+  padding-block: 4rem;
+
+  @media (min-width: 64rem) {
+    padding-block: 6rem;
+  }
+}
+
+@utility card {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-decor);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+@utility btn-primary {
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: background-color 150ms ease-out;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-primary-edge bg-primary px-5 text-label text-on-primary;
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    @apply bg-primary-hover;
+  }
+}
+
+@utility btn-secondary {
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: background-color 150ms ease-out;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-4 text-label text-text;
+
+  &:hover {
+    @apply bg-sunken;
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  transition: border-color 150ms ease-out;
+  @apply rounded-lg border border-border bg-sunken px-3 text-base text-text;
+
+  &[aria-invalid='true'] {
+    @apply border-2 border-error;
+  }
+}
+
+@utility hero-glow {
+  background-image: radial-gradient(circle at 100% 0, var(--tok-glow), transparent 32rem);
+}
+
+@utility skeleton {
+  border-radius: var(--radius-sm);
+  background-color: var(--color-sunken);
+  animation: skeleton-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes skeleton-pulse {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.45;
+  }
+}

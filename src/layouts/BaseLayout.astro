@@ -1,0 +1,75 @@
+---
+import '@/styles/global.css';
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import ThemeStyles from '@/components/layout/ThemeStyles.astro';
+import { localeMeta, type Locale } from '@/i18n/config';
+import { getDictionary, type Page } from '@/i18n/utils';
+import { themeInitScript } from '@/lib/theme';
+import { themes } from '@/styles/tokens';
+
+interface Props {
+  locale: Locale;
+  page?: Page;
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  minimal?: boolean;
+}
+
+const { locale, page = 'home', title, description, noindex = false, minimal = false } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<!doctype html>
+<html lang={localeMeta[locale].lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta
+      name="theme-color"
+      content={themes.light.bg}
+      data-auto-content={themes.light.bg}
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content={themes.dark.bg}
+      data-auto-content={themes.dark.bg}
+      media="(prefers-color-scheme: dark)"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <ThemeStyles />
+    <script is:inline set:html={themeInitScript}></script>
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    {
+      minimal ? (
+        <main id="content" tabindex="-1" class="flex-1 outline-none">
+          <slot />
+        </main>
+      ) : (
+        <>
+          <a
+            href="#content"
+            class="sr-only z-30 rounded-md bg-primary px-4 py-3 text-label text-on-primary focus:not-sr-only focus:fixed focus:left-2 focus:top-2"
+          >
+            {t.a11y.skipToContent}
+          </a>
+          <Header locale={locale} page={page} />
+          <main id="content" tabindex="-1" class="flex-1 outline-none">
+            <slot />
+          </main>
+          <Footer locale={locale} page={page} />
+        </>
+      )
+    }
+  </body>
+</html>

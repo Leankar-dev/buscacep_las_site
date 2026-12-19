@@ -1,0 +1,120 @@
+---
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+import AddressSearch from './AddressSearch.astro';
+import CepSearch from './CepSearch.astro';
+import Icon from './Icon.astro';
+import ResultCard from './ResultCard.astro';
+import ResultList from './ResultList.astro';
+import StateMessage from './StateMessage.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const strings = getDictionary(locale).search;
+const stringsJson = JSON.stringify(strings).replace(/</g, '\\u003c');
+
+const tabs = [
+  { id: 'cep', label: strings.tabCep, selected: true },
+  { id: 'address', label: strings.tabAddress, selected: false },
+] as const;
+---
+
+<div class="hidden js:block" data-search>
+  <script is:inline type="application/json" id="search-strings" set:html={stringsJson}></script>
+
+  <div
+    role="tablist"
+    aria-label={strings.tabsLabel}
+    class="grid grid-cols-2 gap-1 rounded-xl border border-border-decor bg-sunken p-1"
+  >
+    {
+      tabs.map((tab) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${tab.id}`}
+          aria-controls={`panel-${tab.id}`}
+          aria-selected={tab.selected ? "true" : "false"}
+          tabindex={tab.selected ? 0 : -1}
+          data-tab={tab.id}
+          class="min-h-12 min-w-0 rounded-lg border border-transparent px-2 text-label [overflow-wrap:anywhere] text-text-soft hover:text-text aria-selected:border-primary-edge aria-selected:bg-primary aria-selected:text-on-primary"
+        >
+          {tab.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="card mt-4 p-4 md:p-6">
+    <CepSearch strings={strings} />
+    <AddressSearch strings={strings} />
+  </div>
+
+  <div class="mt-4 flex flex-wrap items-center gap-2">
+    <span class="text-label text-text-soft">{strings.tryLabel}:</span>
+    <button type="button" class="btn-secondary min-h-11 px-3 text-sm" data-example="cep">{strings.tryCep}</button>
+    <button type="button" class="btn-secondary min-h-11 px-3 text-sm" data-example="address">{strings.tryAddress}</button>
+  </div>
+
+  <p class="mt-4 flex items-start gap-2 text-sm text-text-soft" data-privacy-note>
+    <Icon name="shield" class="mt-0.5 size-5 shrink-0" />
+    <span>{strings.privacyNote}</span>
+  </p>
+
+  <div class="mt-6">
+    <p class="sr-only" role="status" data-announcer></p>
+    <div aria-busy="false" class="min-h-[22rem]" data-result>
+      <StateMessage text={strings.initial} />
+    </div>
+    <div class="mt-3 flex flex-col gap-2" data-manual-copy hidden>
+      <p class="flex items-start gap-2 text-error">
+        <Icon name="alert" class="mt-0.5 size-5 shrink-0" />
+        <span>{strings.clipboardDenied}</span>
+      </p>
+      <label for="manual-copy" class="text-label">{strings.manualCopyLabel}</label>
+      <input id="manual-copy" type="text" readonly class="field" data-manual-copy-input />
+    </div>
+  </div>
+
+  <div
+    role="status"
+    class="pointer-events-none fixed inset-x-0 bottom-4 z-30 flex justify-center px-4"
+    data-toast-region
+  >
+    <p class="card flex items-center gap-2 px-4 py-3 text-label text-accent" data-toast hidden>
+      <Icon name="check" class="size-5 shrink-0" />
+      <span data-toast-text></span>
+    </p>
+  </div>
+
+  <template id="tpl-state">
+    <StateMessage />
+  </template>
+
+  <template id="tpl-skeleton">
+    <div class="card min-h-[22rem] p-5 md:p-6" aria-hidden="true" data-skeleton>
+      <div class="flex items-center gap-3">
+        <span class="skeleton size-12"></span>
+        <span class="skeleton h-6 w-48 max-w-full"></span>
+      </div>
+      <span class="skeleton mt-6 block h-4 w-12"></span>
+      <span class="skeleton mt-2 block h-8 w-40 max-w-full"></span>
+      <span class="skeleton mt-6 block h-5 w-3/4"></span>
+      <span class="skeleton mt-4 block h-5 w-1/2"></span>
+      <span class="skeleton mt-4 block h-5 w-2/3"></span>
+    </div>
+  </template>
+
+  <ResultCard strings={strings} />
+  <ResultList strings={strings} />
+</div>
+
+<script>
+  import { initSearch } from '@/scripts/search-ui';
+
+  const root = document.querySelector<HTMLElement>('[data-search]');
+  if (root) initSearch(root);
+</script>

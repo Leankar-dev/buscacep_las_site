@@ -1,0 +1,152 @@
+---
+import { Image } from 'astro:assets';
+import appIcon from '@/assets/brand/app-icon.png';
+import leankarLogo from '@/assets/brand/leankar.webp';
+import Icon from '@/components/ui/Icon.astro';
+import { site } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { getDictionary, localizedPath, mainSiteUrl, type Page } from '@/i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  locale: Locale;
+  page: Page;
+}
+
+const { locale, page } = Astro.props;
+const t = getDictionary(locale);
+
+const links = [
+  { label: t.nav.search, href: localizedPath(locale, 'home', 'busca') },
+  { label: t.nav.features, href: localizedPath(locale, 'home', 'recursos') },
+  { label: t.nav.video, href: localizedPath(locale, 'home', 'video') },
+  { label: t.nav.faq, href: localizedPath(locale, 'faq'), current: page === 'faq' },
+  { label: t.nav.support, href: localizedPath(locale, 'support'), current: page === 'support' },
+];
+---
+
+<header class="sticky top-0 z-20 border-b border-border-decor bg-bg" data-site-header>
+  <div class="container-page relative flex min-h-16 flex-wrap items-center gap-x-2">
+    <a
+      href={mainSiteUrl(locale)}
+      class="flex size-[44px] shrink-0 items-center justify-center rounded-md"
+      data-leankar-link
+    >
+      <Image
+        src={leankarLogo}
+        alt={t.a11y.leankarHome}
+        width={64}
+        height={64}
+        format="webp"
+        loading="eager"
+        class="size-[32px] rounded-[6px]"
+      />
+    </a>
+    <span class="mx-1 h-8 w-px bg-border-decor" aria-hidden="true"></span>
+    <a
+      href={localizedPath(locale, 'home')}
+      class="flex min-h-11 items-center gap-2 rounded-md pr-2"
+      aria-label={t.a11y.appHome}
+      data-app-link
+    >
+      <Image
+        src={appIcon}
+        alt=""
+        width={80}
+        height={80}
+        format="webp"
+        loading="eager"
+        class="size-[36px] rounded-[8px]"
+      />
+      <span class="hidden text-lg font-bold min-[22rem]:inline">{site.name}</span>
+    </a>
+
+    <div
+      id="site-menu"
+      data-site-menu
+      class="order-last flex w-full flex-col gap-3 py-3 lg:order-none lg:ml-auto lg:w-auto lg:flex-row lg:items-center lg:py-0 js:max-lg:absolute js:max-lg:inset-x-0 js:max-lg:top-full js:max-lg:hidden js:max-lg:border-b js:max-lg:border-border-decor js:max-lg:bg-bg js:max-lg:px-4 js:max-lg:data-open:flex md:js:max-lg:px-6"
+    >
+      <nav aria-label={t.a11y.mainNav}>
+        <ul class="flex flex-col lg:flex-row lg:gap-1">
+          {
+            links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  aria-current={link.current ? 'page' : undefined}
+                  class="flex min-h-11 items-center rounded-md px-3 text-label text-text hover:bg-sunken aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-4"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="flex flex-wrap items-start gap-2 lg:items-center">
+        <LanguageSwitcher locale={locale} page={page} variant="menu" />
+        <ThemeToggle locale={locale} />
+      </div>
+    </div>
+
+    <button
+      type="button"
+      data-menu-toggle
+      data-label-open={t.a11y.openMenu}
+      data-label-close={t.a11y.closeMenu}
+      aria-expanded="false"
+      aria-controls="site-menu"
+      aria-label={t.a11y.openMenu}
+      class="ml-auto hidden size-11 items-center justify-center rounded-lg border border-border bg-surface text-text hover:bg-sunken js:max-lg:inline-flex"
+    >
+      <span data-icon-open><Icon name="menu" /></span>
+      <span data-icon-close class="hidden"><Icon name="close" /></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = header?.querySelector<HTMLElement>('[data-site-menu]');
+  const languageMenu = header?.querySelector<HTMLDetailsElement>('[data-language-menu]');
+
+  const setMenuOpen = (open: boolean) => {
+    if (!toggle || !menu) return;
+    menu.toggleAttribute('data-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
+    toggle.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
+    toggle.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
+  };
+
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    setMenuOpen(open);
+    if (open) menu?.querySelector<HTMLElement>('a, button, summary')?.focus();
+  });
+
+  menu?.querySelectorAll('nav a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (languageMenu?.open) {
+      languageMenu.open = false;
+      languageMenu.querySelector('summary')?.focus();
+    } else if (toggle?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      toggle.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (languageMenu?.open && !languageMenu.contains(event.target as Node)) languageMenu.open = false;
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-language-link]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (location.hash) link.hash = location.hash;
+    });
+  });
+</script>

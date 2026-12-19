@@ -1,0 +1,119 @@
+---
+import { Image } from 'astro:assets';
+import appIcon from '@/assets/brand/app-icon.png';
+import leankarLogo from '@/assets/brand/leankar.webp';
+import { site } from '@/config/site';
+import { defaultLocale, localeMeta, locales } from '@/i18n/config';
+import { getDictionary, localizedPath, mainSiteUrl } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const blocks = locales.map((locale) => ({
+  locale,
+  lang: localeMeta[locale].lang,
+  t: getDictionary(locale),
+  title: `${getDictionary(locale).notFound.title} | ${site.name}`,
+  leankarUrl: mainSiteUrl(locale),
+  homeUrl: localizedPath(locale, 'home'),
+}));
+---
+
+<BaseLayout locale={defaultLocale} title={blocks[0].title} noindex minimal>
+  <header class="border-b border-border-decor">
+    <div class="container-page flex min-h-16 items-center gap-2">
+      <a
+        href={blocks[0].leankarUrl}
+        class="flex size-[44px] shrink-0 items-center justify-center rounded-md"
+        data-leankar-link
+        data-urls={JSON.stringify(Object.fromEntries(blocks.map((block) => [block.locale, block.leankarUrl])))}
+      >
+        <Image
+          src={leankarLogo}
+          alt="Leankar.dev"
+          width={64}
+          height={64}
+          format="webp"
+          loading="eager"
+          class="size-[32px] rounded-[6px]"
+        />
+      </a>
+      <span class="mx-1 h-8 w-px bg-border-decor" aria-hidden="true"></span>
+      <a
+        href={blocks[0].homeUrl}
+        class="flex min-h-11 items-center gap-2 rounded-md pr-2"
+        data-app-link
+        data-urls={JSON.stringify(Object.fromEntries(blocks.map((block) => [block.locale, block.homeUrl])))}
+      >
+        <Image src={appIcon} alt="" width={80} height={80} format="webp" loading="eager" class="size-[36px] rounded-[8px]" />
+        <span class="text-lg font-bold">{site.name}</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="container-page py-12 md:py-20">
+    <div class="card mx-auto max-w-[36rem] p-6 text-center md:p-10">
+      {
+        blocks.map(({ locale, lang, t, title, homeUrl }) => (
+          <section
+            lang={lang}
+            data-not-found={locale}
+            data-title={title}
+            aria-labelledby={`not-found-${locale}`}
+            class:list={[locale !== defaultLocale && 'js:hidden', 'not-first-of-type:mt-10 js:not-first-of-type:mt-0']}
+          >
+            <h1 id={`not-found-${locale}`} class="text-h2">
+              {t.notFound.title}
+            </h1>
+            <p class="mt-3 text-lead text-text-soft">{t.notFound.text}</p>
+            <p class="mt-6 flex flex-wrap justify-center gap-3">
+              <a href={homeUrl} class="btn-primary">
+                {t.notFound.home}
+              </a>
+              <a href={localizedPath(locale, 'faq')} class="btn-secondary">
+                {t.notFound.faq}
+              </a>
+            </p>
+          </section>
+        ))
+      }
+      <nav aria-label="Idiomas · Languages · Idiomas" class="mt-8 border-t border-border-decor pt-6">
+        <ul class="flex flex-wrap justify-center gap-x-4">
+          {
+            locales.map((locale) => (
+              <li>
+                <a
+                  href={localizedPath(locale, 'home')}
+                  lang={localeMeta[locale].lang}
+                  hreflang={localeMeta[locale].lang}
+                  class="link inline-flex min-h-11 items-center"
+                >
+                  {localeMeta[locale].label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { defaultLocale, locales } from '@/i18n/config';
+
+  const prefix = location.pathname.split('/')[1]?.toLowerCase() ?? '';
+  const match = locales.find((locale) => locale === prefix) ?? defaultLocale;
+  const blocks = document.querySelectorAll<HTMLElement>('[data-not-found]');
+
+  blocks.forEach((block) => block.classList.toggle('js:hidden', block.dataset.notFound !== match));
+
+  const active = [...blocks].find((block) => block.dataset.notFound === match);
+  if (active) {
+    document.documentElement.lang = active.lang;
+    document.title = active.dataset.title ?? document.title;
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-urls]').forEach((link) => {
+    const urls = JSON.parse(link.dataset.urls ?? '{}') as Record<string, string>;
+    if (urls[match]) link.href = urls[match];
+  });
+</script>
